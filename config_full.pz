@@ -1,0 +1,84 @@
+ip_addrsess:0.0.0.0;
+port:657;
+config_ip:127.0.0.1:accept;
+    :192.168.127.135:refuse;
+    :192.168.127.144:accept;
+    :172.16.80.234:accept;
+    :192.168.127.1:accept;
+time_out:1h5m;
+log_level:debug;
+log_filepath:stdout;
+thread_pool:8;
+thread_cbind:0,1;
+auth_user:remote_user:pass;
+    :user1:user1;
+remote_control:127.0.0.1:2581;
+local_nic:ens37;
+
+interface:
+    ens33:
+        ip:192.168.127.135;
+        channel:0;
+        frame:
+            type:eth;
+            size:1500;
+            priority:0;
+            mtu:1500;
+    ens34:
+        ip:192.168.127.144;
+        channel:1;
+        frame:
+            type:eth;
+            size:960;
+            priority:2;
+            mtu:720;
+    ens35:
+        ip:172.16.80.234;
+        channel:2;
+        frame:
+            type:eth;
+            size:600;
+            priority:1;
+            mtu:560;
+ebpf_program:
+    binary_path:/lib/x86_64-linux-gnu/libslot.so.3;
+    attach_program:probe_slot_channel;
+    function:slot_get_insert;
+        :slot_do_insert;
+        :slot_in_fetch;
+    retprobe:disable;
+vlan_config:
+    vlan_id:1;
+    vlan_mtu:1500;
+    vlan_ip:192.168.127.1;
+    vlan_netmask:255.255.255.0;
+    vlan_gateway:192.168.127.254;
+    vlan_dns:8.8.8.8;
+    vlan_else:
+        service: 
+            dhcp-server:enable;
+            dhcp-server-config:lease_time:1h;
+            dhcp-server-allow:
+                ip_range:192.168.127.100~192.168.127.200;
+            dhcp-deal:mac_range:ff-bb-ff-01-65-04~ff-bb-ff-01-6f-04;
+
+#plugin_begin->
+unicast_mode:enable;
+unicast_mac:ff-bb-ff-01-65-04;
+    :ff-bb-ff-01-66-04;
+    :ff-bb-ff-01-67-04;
+    :ff-bb-ff-01-68-04;
+    :ff-bb-ff-01-6e-04;
+    :ff-bb-ff-01-6f-04;
+    :ff-bb-ff-01-70-04;
+    :ff-bb-ff-01-71-04;
+    :ff-bb-ff-01-77-04;
+    :ff-bb-ff-01-78-04;
+    :ff-bb-ff-01-79-04;
+    :ff-bb-ff-01-7a-04;
+    :ff-bb-ff-01-9b-04;
+    :ff-bb-ff-01-9c-04;
+    :ff-bb-ff-01-9d-04;
+    :ff-bb-ff-01-9e-04;
+thread_bind:2;
+#<-plugin_over

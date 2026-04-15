@@ -1,0 +1,56 @@
+View:[ip_addrsess], O0
+View:[port], O0
+View:[config_ip], O0
+View:[time_out], O0
+View:[log_level], O0
+View:[log_filepath], O0
+View:[thread_pool], O0
+View:[thread_cbind], O0
+View:[auth_user], O0
+View:[remote_control], O0
+View:[local_nic], O0
+View:[vlan_config], O0
+    View:[vlan_id], O4
+    View:[vlan_mtu], O4
+    View:[vlan_ip], O4
+    View:[vlan_netmask], O4
+    View:[vlan_gateway], O4
+    View:[vlan_dns], O4
+    View:[vlan_else], O4
+        View:[service], O8
+        View:[service], O8
+        View:[service], O8
+            View:[dhcp-server], O12
+                View:[ip_range], O16
+        View:[service], O8
+View:[unicast_mode], O0
+View:[unicast_mac], O0
+View:[thread_bind], O0
+ip_addrsess
+port
+config_ip
+time_out
+log_level
+log_filepath
+thread_pool
+thread_cbind
+auth_user
+remote_control
+local_nic
+vlan_config
+    vlan_id
+    vlan_mtu
+    vlan_ip
+    vlan_netmask
+    vlan_gateway
+    vlan_dns
+    vlan_else
+        service
+        service
+        service
+            dhcp-server
+                ip_range
+        service
+unicast_mode
+unicast_mac
+thread_bind

@@ -1,0 +1,72 @@
+config_ip:127.0.0.1:accept;
+    :192.168.127.135:refuse;
+    :192.168.127.144:accept;
+    :172.16.80.234:accept;
+    :192.168.127.1:accept;
+interface:
+    ens33:
+        ip:192.168.127.135;
+        channel:0;
+        frame:
+            type:eth;
+            size:1500;
+            priority:0;
+            mtu:1500;
+    ens34:
+        ip:192.168.127.144;
+        channel:1;
+        frame:
+            type:eth;
+            size:960;
+            priority:2;
+            mtu:720;
+    ens35:
+        ip:172.16.80.234;
+        channel:2;
+        frame:
+            type:eth;
+            size:600;
+            priority:1;
+            mtu:560;
+ebpf_program:
+    binary_path:/lib/x86_64-linux-gnu/libslot.so.3;
+    attach_program:probe_slot_channel;
+    function:slot_get_insert;
+        :slot_do_insert;
+        :slot_in_fetch;
+    retprobe:disable;
+
+thread_cbind:0,1;
+vlan_config:
+    vlan_id:1;
+    vlan_mtu:1500;
+    vlan_ip:192.168.127.1;
+    vlan_netmask:255.255.255.0;
+    vlan_gateway:192.168.127.254;
+    vlan_dns:8.8.8.8;
+    vlan_else:
+        service: 
+            dhcp-server:enable;
+            dhcp-server-config:lease_time:1h;
+            dhcp-server-allow:
+                ip_range:192.168.127.100~192.168.127.200;
+            dhcp-deal:mac_range:ff-bb-ff-01-65-04~ff-bb-ff-01-6f-04;
+cap_element:
+    element:
+        type:tls;
+        location:/lib/x86_64-linux-gnu/libssl.so.3;
+        version:1.1;
+        retprobe:disable;
+        offset:0x0;
+    element:
+        type:gnutls;
+        location:/home/ub/FileZilla3/bin/../lib/libgnutls.so.30;
+        version:1.1;
+        retprobe:disable;
+        offset:0x0;
+    element:
+        type:ssh;
+        location:/usr/bin/ssh;
+        version:1.1;
+        retprobe:disable;
+        offset:0x000000000004a6e0#0x000000000004fbf0;
